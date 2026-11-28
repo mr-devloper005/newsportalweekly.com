@@ -157,13 +157,6 @@ export async function TaskDetailPage({ task, slug }: { task: TaskKey; slug: stri
     (typeof content.author === "string" && content.author.trim()) ||
     post.authorName ||
     "Editorial Team";
-  const articleDate = post.publishedAt
-    ? new Date(post.publishedAt).toLocaleDateString("en-IN", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
-    : "";
   const postTags = Array.isArray(post.tags) ? post.tags.filter((tag) => typeof tag === "string") : [];
   const location = content.address || content.location;
   const images = getImageUrls(post, content);
@@ -321,7 +314,6 @@ export async function TaskDetailPage({ task, slug }: { task: TaskKey; slug: stri
                         </div>
                         <div className="h-8 w-px bg-white/40"></div>
                         <div className="text-sm">
-                          <p className="font-semibold drop-shadow-sm">{articleDate}</p>
                           <p className="text-white/80">5 min read</p>
                         </div>
                       </div>
