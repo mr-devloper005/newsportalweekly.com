@@ -88,6 +88,9 @@ export async function HomePageOverride() {
                   {featured.title}
                 </h2>
                 <div className="text-white/85">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/70">
+                    BY {featured.authorName?.toUpperCase() || 'EDITORIAL TEAM'} · {readingTime(featured)}
+                  </p>
                   <p className="mt-3 max-w-md text-sm leading-7">
                     {featured.summary || 'An in-depth analysis from our weekly editorial coverage of the stories that matter most.'}
                   </p>
