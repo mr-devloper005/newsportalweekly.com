@@ -606,9 +606,6 @@ export default function CreateTaskPage() {
             <div className="rounded-3xl border border-slate-200 bg-white p-6">
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-slate-500">Live preview</p>
               <div className="mt-4 rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-50 to-slate-100 p-5">
-                <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-slate-500">
-                  {values.category || "category"} · {new Date().toLocaleDateString("en-US", { day: "2-digit", month: "short" }).toUpperCase()}
-                </p>
                 <h3 className="mt-2 text-base font-bold uppercase leading-snug tracking-tight text-slate-900">
                   {values.title || values.brandName || "Your headline appears here"}
                 </h3>

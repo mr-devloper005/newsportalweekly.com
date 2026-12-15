@@ -2,7 +2,6 @@ import Link from 'next/link'
 import {
   ArrowRight,
   BookOpen,
-  Calendar,
   Clock,
   Download,
   FileText,
@@ -59,17 +58,6 @@ function getAvailableCategories(posts: SitePost[]) {
         .filter(Boolean)
     )
   ).map((slug) => ({ slug, name: getCategoryLabel(slug) }))
-}
-
-function formatDate(value?: string | null) {
-  if (!value) return 'RECENT'
-  try {
-    return new Date(value)
-      .toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' })
-      .toUpperCase()
-  } catch {
-    return 'RECENT'
-  }
 }
 
 function readingTime(post: SitePost) {
@@ -173,9 +161,6 @@ function ArticlesView({ posts, activeCategory, categories }: { posts: SitePost[]
               Featured
             </span>
             <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10 text-white">
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-white/75">
-                {getCategory(featured) || 'Editorial'} · {formatDate(featured.publishedAt || featured.createdAt)}
-              </p>
               <h2 className="mt-3 max-w-2xl text-2xl font-bold uppercase leading-tight tracking-[-0.01em] sm:text-3xl lg:text-4xl">
                 {featured.title}
               </h2>
@@ -380,10 +365,6 @@ function PdfView({ posts, activeCategory, categories }: { posts: SitePost[]; act
                 <span className="rounded-full bg-slate-100 px-3 py-1">{getCategory(featured) || 'Briefing'}</span>
                 {fileMeta(featured).pages && <span className="rounded-full bg-slate-100 px-3 py-1">{fileMeta(featured).pages}</span>}
                 {fileMeta(featured).size && <span className="rounded-full bg-slate-100 px-3 py-1">{fileMeta(featured).size}</span>}
-                <span className="rounded-full bg-slate-100 px-3 py-1">
-                  <Calendar className="mr-1 inline h-3 w-3" />
-                  {formatDate(featured.publishedAt || featured.createdAt)}
-                </span>
               </div>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link
@@ -440,9 +421,6 @@ function PdfView({ posts, activeCategory, categories }: { posts: SitePost[]; act
                     </span>
                   </Link>
                   <div className="flex flex-1 flex-col p-6">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-slate-500">
-                      {getCategory(post) || 'Briefing'} · {formatDate(post.publishedAt || post.createdAt)}
-                    </p>
                     <h3 className="mt-2 text-lg font-bold uppercase leading-snug tracking-tight text-[#0c1726] group-hover:text-[#1a2538]">
                       <Link href={`/pdf/${post.slug}`}>{post.title}</Link>
                     </h3>

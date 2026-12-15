@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRight, Calendar, FileText, Search as SearchIcon, Sparkles } from 'lucide-react'
+import { ArrowRight, FileText, Search as SearchIcon, Sparkles } from 'lucide-react'
 import { NavbarShell } from '@/components/shared/navbar-shell'
 import { Footer } from '@/components/shared/footer'
 import { ContentImage } from '@/components/shared/content-image'
@@ -34,15 +34,6 @@ function getCategory(post: SitePost) {
   if (typeof content.category === 'string' && content.category) return content.category
   if (Array.isArray(post.tags) && typeof post.tags[0] === 'string') return post.tags[0]
   return 'Article'
-}
-
-function formatDate(value?: string | null) {
-  if (!value) return ''
-  try {
-    return new Date(value).toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase()
-  } catch {
-    return ''
-  }
 }
 
 export default async function SearchPage({
@@ -196,10 +187,6 @@ export default async function SearchPage({
                       </span>
                     </div>
                     <div className="flex flex-1 flex-col p-6">
-                      <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-slate-500">
-                        <Calendar className="h-3 w-3" />
-                        {formatDate(post.publishedAt || post.createdAt) || 'Recent'}
-                      </div>
                       <h3 className="mt-3 text-lg font-bold uppercase leading-tight tracking-tight text-[#0c1726] group-hover:text-[#1a2538]">
                         {post.title}
                       </h3>

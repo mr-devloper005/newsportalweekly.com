@@ -209,7 +209,6 @@ export default function LocalPostDetailPage() {
                     </div>
                     <div className="h-8 w-px bg-white/30"></div>
                     <div className="text-sm">
-                      <p className="font-semibold">{post.publishedAt ? new Date(post.publishedAt).toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric" }) : "No date"}</p>
                       <p className="text-white/70">5 min read</p>
                     </div>
                   </div>

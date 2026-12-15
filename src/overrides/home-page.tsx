@@ -27,15 +27,6 @@ function getPostCategory(post: SitePost) {
   return 'News'
 }
 
-function formatDate(value?: string | null) {
-  if (!value) return 'TODAY'
-  try {
-    return new Date(value).toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase()
-  } catch {
-    return 'TODAY'
-  }
-}
-
 function readingTime(post: SitePost) {
   const content = (post.content && typeof post.content === 'object' ? post.content : {}) as Record<string, unknown>
   const body = typeof content.body === 'string' ? content.body : ''
@@ -97,9 +88,6 @@ export async function HomePageOverride() {
                   {featured.title}
                 </h2>
                 <div className="text-white/85">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/70">
-                    BY {featured.authorName?.toUpperCase() || 'EDITORIAL TEAM'} · {formatDate(featured.publishedAt || featured.createdAt)} · {readingTime(featured)}
-                  </p>
                   <p className="mt-3 max-w-md text-sm leading-7">
                     {featured.summary || 'An in-depth analysis from our weekly editorial coverage of the stories that matter most.'}
                   </p>
@@ -111,7 +99,6 @@ export async function HomePageOverride() {
 
         <section className="mt-10 grid gap-10 lg:grid-cols-[1.6fr_1fr]">
           <div className="space-y-8">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-slate-500">Today &nbsp;·&nbsp; {formatDate(new Date().toISOString())}</p>
 
             {list.length === 0 ? (
               <div className="rounded-3xl border border-dashed border-slate-200 p-10 text-center text-sm text-slate-500">
